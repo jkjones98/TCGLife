@@ -1,0 +1,18 @@
+[
+    {
+        "id": "yugioh",
+        "name": "Yu-Gi-Oh"
+    },
+    {
+        "id": "onepiece",
+        "name": "One Piece"
+    },
+    {
+        "id": "pokemon",
+        "name": "Pokemon"
+    },
+    {
+        "id": "mtg",
+        "name": "Magic The Gathering"
+    }
+]
