@@ -14,24 +14,65 @@ struct SettingsView: View {
     
     var body: some View {
         
-        
         VStack {
-            TextField("\(8000)", text: $lifePoints )
-                .keyboardType(.numbersAndPunctuation)
-                .disabled(gameManager.isGameActive)
-            Text("Choose colour theme")
-            Button("Save") {
-                UIApplication.shared.sendAction(#selector(UIResponder.resignFirstResponder), to: nil, from: nil, for: nil)
-                if let newLifePoints = Int(self.lifePoints) {
-                    self.changeStartLifePoints(newLifePoints)
-                } else {
-                    print("Entered value is incorrect")
+            Form {
+                VStack {
+                    LabeledContent("Choose starting LP:") {
+            
+                    }
+                    HStack {
+                        Spacer()
+                        LifePointButtons(gameManager: gameManager)
+                        Spacer()
+                    }
+                }
+                
+                VStack {
+                    LabeledContent("Choose colour theme:") {
+                        
+                    }
+                    HStack {
+                        Spacer()
+                        Button("Dark"){
+                            
+                        }
+                        .background(.gray)
+                        .clipShape(.rect(cornerRadius: 15))
+                        .buttonStyle(.bordered)
+                        .foregroundStyle(Color.white)
+                        
+                        Button("Light") {
+                            
+                        }
+                        .background(Color.green)
+                        .clipShape(.rect(cornerRadius: 15))
+                        .buttonStyle(.bordered)
+                        .foregroundStyle(Color.black)
+                        Spacer()
+                    }
                 }
             }
-            .buttonStyle(.borderedProminent)
-            .padding()
-            .disabled(gameManager.isGameActive)
-            
+        }
+    }
+}
+
+struct LifePointButtons: View {
+    private let defaultLifePointOptions = [8000, 4000, 2000]
+    @ObservedObject var gameManager: GameManager
+    var body: some View {
+        HStack {
+            ForEach(defaultLifePointOptions, id: \.self) { defaultLp in
+                Button {
+                    gameManager.changeDefaultLifePoints(newDefault: defaultLp)
+                } label: {
+                    Text("\(defaultLp)")
+                }
+                .background(defaultLp == 8000 ? Color.green : defaultLp == 2000 ? Color.red : Color.orange)
+                .clipShape(.rect(cornerRadius: 15))
+                .buttonStyle(.bordered)
+                .foregroundStyle(Color.black)
+                .disabled(gameManager.isGameActive)
+            }
         }
     }
 }

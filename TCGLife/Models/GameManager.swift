@@ -6,7 +6,7 @@
 //
 
 import Foundation
-import SwiftUICore
+import SwiftUI
 
 class GameManager: ObservableObject {
     @Published var tcgName: String = "No name passed"
